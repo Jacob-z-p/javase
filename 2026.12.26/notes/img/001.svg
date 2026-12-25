@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Java 集合体系结构</title>
+  <desc id="desc">Collection 和 Map 是两个独立的接口。Collection 的常见子接口有 List、Set 和 Queue。LinkedList 既实现 List，也实现 Queue 的子接口 Deque。右侧列出各接口的常用实现类。</desc>
+  <style>
+    text { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; fill: #162c46; font-size: 20px }
+    .heading { font-size: 33px; font-weight: 700 }
+    .api { font-size: 27px; font-weight: 700; fill: #174d98 }
+    .name { font-size: 21px; font-weight: 600 }
+    .note { font-size: 18px; fill: #40566f }
+    .blue { fill: #eaf3ff; stroke: #a9c9ef }
+    .box { fill: #fff; stroke: #cbd8e6; stroke-width: 1.5 }
+    .branch, .impl { fill: none; stroke: #467bbe; stroke-width: 2.5 }
+    .impl { stroke: #667d96; stroke-dasharray: 7 5 }
+    .rule { stroke: #dfE7ef; stroke-width: 1.2 }
+  </style>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <text x="34" y="55" class="heading">Java 集合体系结构</text>
+  <path class="branch" d="M716 45h48"/>
+  <text x="777" y="51" class="note">子接口</text>
+  <path class="impl" d="M876 45h48"/>
+  <text x="937" y="51" class="note">常用实现类（含间接实现）</text>
+
+  <!-- 单列集合 -->
+  <path class="branch" d="M292 326H364 M364 160H340Q328 160 328 172V480Q328 492 340 492H364"/>
+  <path class="impl" d="M610 160H678 M610 326H678 M610 492H678 M610 692H678"/>
+  <rect x="32" y="250" width="260" height="152" rx="16" fill="#1d539b"/>
+  <g text-anchor="middle">
+    <text x="162" y="300" class="api" style="fill:white">Collection&lt;E&gt;</text>
+    <text x="162" y="338" style="fill:white;font-weight:600">单列集合</text>
+    <text x="162" y="373" class="note" style="fill:#e4efff">每次存一个元素</text>
+  </g>
+
+  <rect x="364" y="105" width="246" height="110" rx="12" class="blue"/>
+  <rect x="364" y="271" width="246" height="110" rx="12" class="blue"/>
+  <rect x="364" y="437" width="246" height="110" rx="12" class="blue"/>
+  <g text-anchor="middle">
+    <text x="487" y="151" class="api">List <tspan font-size="21">列表</tspan></text>
+    <text x="487" y="187" class="note">有索引，元素可重复</text>
+    <text x="487" y="317" class="api">Set <tspan font-size="21">集</tspan></text>
+    <text x="487" y="353" class="note">元素不可重复</text>
+    <text x="487" y="483" class="api">Queue <tspan font-size="21">队列</tspan></text>
+    <text x="487" y="519" class="note">按队列规则取出元素</text>
+  </g>
+
+  <!-- 同一实现类可以实现多个接口 -->
+  <rect x="678" y="91" width="490" height="138" rx="12" class="box"/>
+  <path class="rule" d="M700 160H1146"/>
+  <text x="700" y="133" class="name">ArrayList</text>
+  <text x="905" y="133" class="note">动态数组，按索引访问快</text>
+  <text x="700" y="201" class="name">LinkedList</text>
+  <text x="905" y="201" class="note">双向链表，也能用作队列</text>
+
+  <rect x="678" y="257" width="490" height="138" rx="12" class="box"/>
+  <path class="rule" d="M700 303H1146 M700 349H1146"/>
+  <text x="700" y="287" class="name">HashSet</text>
+  <text x="905" y="287" class="note">不保证遍历顺序</text>
+  <text x="700" y="333" class="name">LinkedHashSet</text>
+  <text x="905" y="333" class="note">按插入顺序遍历</text>
+  <text x="700" y="379" class="name">TreeSet</text>
+  <text x="905" y="379" class="note">按元素排序</text>
+
+  <rect x="678" y="423" width="490" height="138" rx="12" class="box"/>
+  <path class="rule" d="M700 469H1146 M700 515H1146"/>
+  <text x="700" y="453" class="name">PriorityQueue</text>
+  <text x="905" y="453" class="note">按优先级出队</text>
+  <text x="700" y="499" class="name">ArrayDeque</text>
+  <text x="905" y="499" class="note">数组实现的双端队列</text>
+  <text x="700" y="545" class="name">LinkedList</text>
+  <text x="905" y="545" class="note">链表实现的双端队列</text>
+
+  <!-- 双列集合：Map 不继承 Collection -->
+  <path class="rule" d="M32 592H1168"/>
+  <rect x="32" y="623" width="578" height="138" rx="16" fill="#e2f5f0" stroke="#98d4c6"/>
+  <path fill="#10695e" d="M48 623H292V761H48Q32 761 32 745V639Q32 623 48 623Z"/>
+  <g text-anchor="middle">
+    <text x="162" y="682" class="api" style="fill:white">Map&lt;K, V&gt;</text>
+    <text x="162" y="721" style="fill:white;font-weight:600">双列集合</text>
+    <text x="451" y="681" style="fill:#105c52;font-size:23px;font-weight:600">存储键值对</text>
+    <text x="451" y="719" class="note">键不可重复，值可以重复</text>
+  </g>
+  <rect x="678" y="623" width="490" height="138" rx="12" class="box"/>
+  <path class="rule" d="M700 669H1146 M700 715H1146"/>
+  <text x="700" y="653" class="name">HashMap</text>
+  <text x="905" y="653" class="note">不保证遍历顺序</text>
+  <text x="700" y="699" class="name">LinkedHashMap</text>
+  <text x="905" y="699" class="note">默认按插入顺序遍历</text>
+  <text x="700" y="745" class="name">TreeMap</text>
+  <text x="905" y="745" class="note">按键排序</text>
+</svg>
