@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Java 内存分配：数组在 JVM 中如何存储</title>
+  <desc id="desc">线程私有的区域包括虚拟机栈、程序计数器和本地方法栈。堆和方法区由线程共享。main 栈帧中的局部变量 arr 引用堆中的 int 数组，i 的值为 3。刚执行完 arr[3] = 3，数组的五个元素依次是 0、1、2、3、0。</desc>
+  <style>
+    text { font: 20px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #162c46 }
+    .title { font-size: 34px; font-weight: 700 }
+    .label { font-size: 23px; font-weight: 600 }
+    .region { font-size: 25px; font-weight: 700 }
+    .small { font-size: 18px; fill: #425973 }
+    .code { font-family: Consolas, monospace; font-size: 23px }
+    .value { font-family: Consolas, monospace; font-size: 28px; font-weight: 700 }
+    .blue { fill: #1d539b }
+    .green { fill: #10695e }
+    .private { fill: #fff; stroke: #b3cceb; stroke-width: 1.5 }
+    .shared { fill: #fff; stroke: #9dcfc6; stroke-width: 1.5 }
+    .accent { fill: #a74409 }
+  </style>
+  <rect width="1200" height="820" fill="#f8fafc"/>
+  <text x="36" y="56" class="title">Java 内存分配</text>
+  <text x="1164" y="54" class="small" text-anchor="end">JVM 运行时数据区 · 以数组为例</text>
+
+  <!-- 同一时刻的代码与运行状态 -->
+  <rect x="36" y="83" width="1128" height="78" rx="12" fill="#172f4c"/>
+  <text x="62" y="130" class="code" style="fill:#f8fafc">int[] arr = new int[5];</text>
+  <path d="M420 102v40" stroke="#60748b"/>
+  <text x="453" y="129" style="fill:#cee0f3">当 <tspan class="code" fill="#fff">i = 3</tspan> 时，刚执行完</text>
+  <text x="723" y="130" class="code" style="fill:#ffcb8c">arr[i] = i;</text>
+
+  <text x="36" y="215" class="label blue">线程私有</text>
+  <text x="152" y="214" class="small">每个线程各自使用</text>
+  <text x="632" y="215" class="label green">线程共享</text>
+  <text x="748" y="214" class="small">所有线程共用</text>
+
+  <!-- 栈帧只展示本例相关的两个局部变量 -->
+  <rect x="36" y="240" width="496" height="314" rx="15" class="private"/>
+  <text x="62" y="286" class="region blue">虚拟机栈</text>
+  <text x="62" y="321" class="small">每次调用 Java 方法，都会创建一个栈帧。</text>
+  <rect x="62" y="347" width="444" height="182" rx="10" fill="#edf4ff"/>
+  <text x="84" y="381" class="label blue">main 栈帧</text>
+  <text x="482" y="379" class="small" text-anchor="end">局部变量表（部分）</text>
+  <path d="M84 397H484 M84 459H484" stroke="#c8d9ef"/>
+  <text x="84" y="436" class="code">int[] arr</text>
+  <text x="281" y="435" class="blue" style="font-weight:600">数组引用</text>
+  <text x="84" y="501" class="code">int   i</text>
+  <text x="281" y="502" class="value accent">3</text>
+
+  <!-- 堆内的数组对象 -->
+  <rect x="632" y="240" width="532" height="314" rx="15" class="shared"/>
+  <text x="658" y="286" class="region green">堆</text>
+  <text x="658" y="321" class="small">存放对象和数组。这里创建了一个长度为 5 的数组。</text>
+  <text x="658" y="379" class="small">索引</text>
+  <text x="658" y="436" class="small">元素</text>
+  <g text-anchor="middle">
+    <text x="770" y="379" class="small">0</text>
+    <text x="850" y="379" class="small">1</text>
+    <text x="930" y="379" class="small">2</text>
+    <text x="1010" y="379" class="accent" style="font-weight:700">3</text>
+    <text x="1090" y="379" class="small">4</text>
+    <rect x="730" y="395" width="400" height="68" rx="9" fill="#e6f6f1" stroke="#8ebfb6"/>
+    <path d="M810 395v68 M890 395v68" stroke="#8ebfb6"/>
+    <rect x="970" y="395" width="80" height="68" fill="#fff0d9" stroke="#df873b" stroke-width="2"/>
+    <text x="770" y="438" class="value green">0</text>
+    <text x="850" y="438" class="value green">1</text>
+    <text x="930" y="438" class="value green">2</text>
+    <text x="1010" y="438" class="value accent">3</text>
+    <text x="1090" y="438" class="value green">0</text>
+  </g>
+  <text x="658" y="511" class="small"><tspan class="accent" style="font-weight:600">arr[3] 刚写入 3</tspan>，arr[4] 还保留默认值 0。</text>
+  <circle cx="390" cy="429" r="5" fill="#1d539b"/>
+  <path d="M390 429H618" stroke="#1d539b" stroke-width="3"/>
+  <path d="M614 421l17 8-17 8Z" fill="#1d539b"/>
+  <text x="582" y="413" class="small blue" text-anchor="middle">指向</text>
+
+  <rect x="36" y="580" width="496" height="92" rx="13" class="private"/>
+  <text x="62" y="617" class="label blue">程序计数器</text>
+  <text x="62" y="649" class="small">执行 Java 方法时，记录当前字节码指令的位置。</text>
+  <rect x="36" y="690" width="496" height="92" rx="13" class="private"/>
+  <text x="62" y="727" class="label blue">本地方法栈</text>
+  <text x="62" y="759" class="small">为本地方法（native 方法）的执行提供支持。</text>
+  <rect x="632" y="580" width="532" height="202" rx="15" class="shared"/>
+  <text x="658" y="625" class="region green">方法区</text>
+  <text x="658" y="663" class="small">存放类的结构信息、方法代码和运行时常量池等。</text>
+  <rect x="658" y="690" width="480" height="65" rx="9" fill="#e6f6f1"/>
+  <text x="678" y="730" class="green">本例：demo02 的类信息和 main 方法的字节码</text>
+</svg>
