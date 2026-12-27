@@ -3,7 +3,7 @@ package com.jacobzp.demo01;
 /*
  * 测试: 方法重载的不同类型
  */
-public class testMethodOverloading {
+public class TestMethodOverloading {
 
     public static void main(String[] args) {
     }
