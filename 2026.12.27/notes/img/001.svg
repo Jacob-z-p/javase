@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1190" viewBox="0 0 1200 1190" role="img" aria-labelledby="title desc">
+  <title id="title">Student 对象的内存图</title>
+  <desc id="desc">调用 stu.setAge(20) 后、执行 this.age = age 前，main 栈帧中的 stu 和 setAge 栈帧中的 this 指向同一个 Student 对象。对象的 name 引用字符串 jacobzp，成员变量 age 仍为 0。接下来形参 age 的值 20 将被写入成员变量。方法区展示 StudentTest 和 Student 的类信息、方法及运行时常量池中的符号引用。</desc>
+  <style>
+    text { font: 20px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #162c46 }
+    .title { font-size: 34px; font-weight: 700 }
+    .heading { font-size: 24px; font-weight: 700 }
+    .label { font-size: 21px; font-weight: 600 }
+    .note { font-size: 18px; fill: #465f79 }
+    .code, .var, .num { font-family: Consolas, monospace }
+    .code { font-size: 23px }
+    .var { font-size: 24px; font-weight: 700 }
+    .num { font-size: 28px; font-weight: 700 }
+    .blue { fill: #1d539b }
+    .green { fill: #10695e }
+    .purple { fill: #60439b }
+    .signature { font: 20px Consolas, monospace }
+    .metadata { fill: #fff; stroke: #c6b9e7; stroke-width: 1.5 }
+    .orange { fill: #ab470e }
+    .frame { fill: #fff; stroke: #adc9ed; stroke-width: 1.5 }
+    .object { fill: #fff; stroke: #90c7bb; stroke-width: 1.5 }
+    .ref { stroke: #235ea8; stroke-width: 3; fill: none; marker-end: url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L12 6 0 12Z" fill="#235ea8"/>
+    </marker>
+    <marker id="write" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L12 6 0 12Z" fill="#c65a18"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="1190" fill="#f8fafc"/>
+  <text x="36" y="56" class="title">Student 对象的内存图</text>
+  <text x="1164" y="54" text-anchor="end" class="note">demo04 · StudentTest.main()</text>
+
+  <rect x="36" y="83" width="1128" height="74" rx="12" fill="#172f4c"/>
+  <text x="63" y="128" style="fill:#cbdff5">当前调用</text>
+  <text x="173" y="128" class="code" style="fill:white">stu.setAge(20);</text>
+  <path d="M447 102v36" stroke="#60748b"/>
+  <text x="482" y="128" style="fill:#cbdff5">即将执行</text>
+  <text x="594" y="128" class="code" style="fill:#ffcb8c">this.age = age;</text>
+  <text x="1134" y="128" text-anchor="end" style="fill:#e4efff">此时成员变量还没改变</text>
+
+  <text x="36" y="207" class="heading blue">虚拟机栈</text>
+  <text x="166" y="206" class="note">主线程</text>
+  <text x="652" y="207" class="heading green">堆</text>
+  <text x="704" y="206" class="note">对象及其成员变量</text>
+  <rect x="36" y="230" width="424" height="366" rx="16" fill="#e7f0fc"/>
+  <rect x="652" y="230" width="512" height="366" rx="16" fill="#e1f3ee"/>
+
+  <!-- setAge 尚未返回，main 的栈帧仍在下方。 -->
+  <rect x="56" y="249" width="384" height="185" rx="11" class="frame"/>
+  <text x="78" y="286" class="label blue">setAge(int age) 栈帧</text>
+  <text x="417" y="285" text-anchor="end" class="note">栈顶</text>
+  <path d="M78 302H418 M78 363H418" stroke="#dce6f3"/>
+  <text x="78" y="341" class="var blue">this</text>
+  <text x="194" y="340" class="note">当前对象的引用</text>
+  <text x="78" y="406" class="var orange">age</text>
+  <text x="194" y="405" class="note">形参</text>
+  <text x="345" y="407" class="num orange">20</text>
+  <rect x="56" y="452" width="384" height="125" rx="11" class="frame"/>
+  <text x="78" y="489" class="label blue">main 栈帧</text>
+  <path d="M78 505H418" stroke="#dce6f3"/>
+  <text x="78" y="550" class="var blue">stu</text>
+  <text x="194" y="549" class="note">局部变量，存引用</text>
+
+  <!-- 只有一个 Student 实例，name 中存放另一个对象的引用。 -->
+  <rect x="674" y="266" width="265" height="294" rx="12" class="object"/>
+  <text x="699" y="315" class="heading green">Student 对象</text>
+  <path d="M698 348H915 M698 429H915" stroke="#d6e9e4"/>
+  <text x="699" y="397" class="var">name</text>
+  <text x="806" y="396" class="note">引用</text>
+  <text x="699" y="488" class="var orange">age</text>
+  <text x="893" y="489" class="num orange" text-anchor="end">0</text>
+  <text x="699" y="527" class="note">赋值前的默认值</text>
+  <rect x="982" y="337" width="163" height="103" rx="11" class="object"/>
+  <text x="1063" y="373" class="label green" text-anchor="middle">String 对象</text>
+  <text x="1063" y="413" class="code" text-anchor="middle">"jacobzp"</text>
+  <circle cx="890" cy="389" r="5" fill="#235ea8"/>
+  <path class="ref" d="M890 389H979"/>
+
+  <!-- 蓝色实线是已有引用，橙色虚线是下一步的值复制。 -->
+  <g fill="#235ea8">
+    <circle cx="395" cy="334" r="5"/>
+    <circle cx="395" cy="542" r="5"/>
+  </g>
+  <path class="ref" d="M395 334H671"/>
+  <path class="ref" d="M395 542H671"/>
+  <text x="556" y="318" text-anchor="middle" class="note blue">this 指向</text>
+  <text x="556" y="526" text-anchor="middle" class="note blue">stu 指向</text>
+  <path d="M388 398H535Q549 398 549 412V466Q549 480 563 480H671" stroke="#c65a18" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#write)"/>
+  <rect x="470" y="417" width="158" height="41" rx="10" fill="#fff0db"/>
+  <text x="549" y="445" class="orange" text-anchor="middle" style="font-weight:600">即将写入 20</text>
+
+  <!-- 方法区按类组织；用 Java 签名简写方法和符号引用，不展示完整字节码。 -->
+  <text x="36" y="648" class="heading purple">方法区</text>
+  <text x="136" y="647" class="note">线程共享，存放类信息、方法字节码和运行时常量池等</text>
+  <rect x="36" y="670" width="1128" height="246" rx="16" fill="#eeeafa"/>
+  <rect x="56" y="689" width="448" height="208" rx="11" class="metadata"/>
+  <rect x="524" y="689" width="620" height="208" rx="11" class="metadata"/>
+  <text x="78" y="725" class="label purple">StudentTest 类</text>
+  <text x="546" y="725" class="label purple">Student 类</text>
+  <path d="M78 741H482 M546 741H1122" stroke="#ded6f0"/>
+  <text x="78" y="771" class="note">入口方法</text>
+  <text x="78" y="800" class="signature blue">static void main(String[] args)</text>
+  <text x="78" y="841" class="note">运行时常量池中的方法符号引用（示意）</text>
+  <text x="78" y="872" class="signature blue">Student.setAge(int)</text>
+  <text x="546" y="773" class="note">字段声明</text>
+  <text x="660" y="773" class="signature">String name</text>
+  <text x="883" y="773" class="signature">int age</text>
+  <text x="546" y="807" class="note">构造方法</text>
+  <text x="660" y="807" class="signature">Student()</text>
+  <text x="883" y="807" class="signature">Student(String, int)</text>
+  <text x="546" y="841" class="note">成员方法</text>
+  <text x="660" y="841" class="signature">getName()</text>
+  <text x="883" y="841" class="signature">setName(String)</text>
+  <text x="660" y="875" class="signature">getAge()</text>
+  <text x="883" y="875" class="signature blue" style="font-weight:700">setAge(int)</text>
+
+  <!-- 同一对象的三个时刻，不是三个对象。 -->
+  <g transform="translate(0 320)">
+  <text x="36" y="650" class="heading">同一个 Student 对象的变化</text>
+  <path d="M58 696H1139" stroke="#b7d1cc" stroke-width="3"/>
+  <path d="M1135 689L1149 696 1135 703Z" fill="#85ada6"/>
+  <g fill="#10695e" stroke="#f8fafc" stroke-width="4">
+    <circle cx="58" cy="696" r="10"/>
+    <circle cx="430" cy="696" r="10"/>
+    <circle cx="826" cy="696" r="10"/>
+  </g>
+  <text x="48" y="742" class="code green">new Student()</text>
+  <text x="420" y="742" class="code green">stu.setName("jacobzp")</text>
+  <text x="816" y="742" class="code green">stu.setAge(20)</text>
+  <text x="48" y="786" class="code">name = null</text>
+  <text x="420" y="786" class="code blue">name → "jacobzp"</text>
+  <text x="816" y="786" class="code">name → "jacobzp"</text>
+  <text x="48" y="824" class="code">age  = 0</text>
+  <text x="420" y="824" class="code">age  = 0</text>
+  <text x="816" y="824" class="code orange">age  = 20</text>
+  </g>
+</svg>

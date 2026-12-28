@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Student stu = new Student(); 的对象创建过程</title>
+  <desc id="desc">方法区保存 Student 的类信息，main 栈帧为局部变量预留空间。堆中分配一个 Student 对象，name 默认为 null，age 默认为 0。空参构造方法隐式调用父类构造方法，本例没有显式初始化，构造方法体也不修改字段。构造完成后，stu 保存指向该对象的引用。</desc>
+  <style>
+    text { font: 20px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #162c46 }
+    .title { font-size: 33px; font-weight: 700 }
+    .heading { font-size: 24px; font-weight: 700 }
+    .label { font-size: 21px; font-weight: 600 }
+    .note { font-size: 18px; fill: #465f79 }
+    .code { font: 22px Consolas, monospace }
+    .strong { font: bold 24px Consolas, monospace }
+    .number { font-size: 22px; font-weight: 700; fill: white; text-anchor: middle }
+    .purple { fill: #60439b }
+    .blue { fill: #1d539b }
+    .green { fill: #10695e }
+    .stack { fill: #eaf3ff; stroke: #adc9ed; stroke-width: 1.5 }
+    .heap { fill: #e5f6f0; stroke: #90c7bb; stroke-width: 1.5 }
+    .ref { stroke: #235ea8; stroke-width: 3; fill: none; marker-end: url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L12 6 0 12Z" fill="#235ea8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="1050" fill="#f8fafc"/>
+  <text x="36" y="59" class="title">Student 对象的创建过程</text>
+  <rect x="640" y="20" width="524" height="58" rx="11" fill="#172f4c"/>
+  <text x="902" y="58" text-anchor="middle" class="strong" style="fill:white">Student <tspan fill="#9dceff">stu</tspan> = <tspan fill="#92e1c8">new Student()</tspan>;</text>
+
+  <!-- 准备条件并列，不把局部变量槽的创建画成 new 的一条指令。 -->
+  <text x="36" y="120" class="label">创建前的准备</text>
+  <text x="198" y="119" class="note">前两项按内存区域说明，不代表固定的执行先后顺序。</text>
+  <rect x="36" y="142" width="552" height="212" rx="15" fill="#f0ecfb" stroke="#c6b9e7"/>
+  <circle cx="78" cy="183" r="21" class="purple"/>
+  <text x="78" y="191" class="number">1</text>
+  <text x="114" y="191" class="heading purple">方法区 · 准备 Student 类信息</text>
+  <text x="60" y="231" class="note">首次使用时按需加载类，已加载的类不必重复加载。</text>
+  <rect x="60" y="254" width="182" height="76" rx="9" fill="white"/>
+  <text x="151" y="300" class="code purple" text-anchor="middle">Student.class</text>
+  <path d="M254 292h54" stroke="#7861ac" stroke-width="2.5"/>
+  <path d="M304 285l14 7-14 7Z" fill="#7861ac"/>
+  <rect x="330" y="254" width="234" height="76" rx="9" fill="white"/>
+  <text x="447" y="284" class="label purple" text-anchor="middle">Student 类信息</text>
+  <text x="447" y="313" class="note" text-anchor="middle">字段信息、方法字节码等</text>
+
+  <rect x="612" y="142" width="552" height="212" rx="15" class="stack"/>
+  <circle cx="654" cy="183" r="21" class="blue"/>
+  <text x="654" y="191" class="number">2</text>
+  <text x="690" y="191" class="heading blue">虚拟机栈 · 为 stu 预留位置</text>
+  <text x="636" y="231" class="note">进入 main 时，栈帧中已有局部变量表。</text>
+  <rect x="636" y="254" width="504" height="76" rx="9" fill="white"/>
+  <path d="M844 265v54" stroke="#c5d9f0"/>
+  <text x="740" y="283" class="note" text-anchor="middle">槽位 0</text>
+  <text x="740" y="313" class="code blue" text-anchor="middle">args</text>
+  <text x="992" y="283" class="note" text-anchor="middle">槽位 1</text>
+  <text x="992" y="313" class="label blue" text-anchor="middle">stu 尚未赋值</text>
+
+  <!-- Student() 执行时，this 指向新分配的对象。 -->
+  <rect x="36" y="382" width="1128" height="402" rx="15" fill="white" stroke="#bfdad3" stroke-width="1.5"/>
+  <circle cx="78" cy="424" r="21" class="green"/>
+  <text x="78" y="432" class="number">3</text>
+  <text x="114" y="432" class="heading green">创建并初始化堆中的 Student 对象</text>
+  <text x="1136" y="431" text-anchor="end" class="code green">new Student()</text>
+  <path d="M60 456H1140" stroke="#d6e9e4"/>
+  <path d="M82 490V701" stroke="#a8cfc3" stroke-width="2.5"/>
+  <g fill="#10695e" stroke="white" stroke-width="4">
+    <circle cx="82" cy="490" r="10"/>
+    <circle cx="82" cy="560" r="10"/>
+    <circle cx="82" cy="630" r="10"/>
+    <circle cx="82" cy="700" r="10"/>
+  </g>
+  <text x="110" y="497" class="label green">分配空间</text>
+  <text x="110" y="526" class="note">在堆中为一个 Student 实例分配内存。</text>
+  <text x="110" y="567" class="label green">默认初始化</text>
+  <text x="110" y="596" class="note">引用类型的 name 默认为 null，int 类型的 age 默认为 0。</text>
+  <text x="110" y="637" class="label green">显式初始化</text>
+  <text x="110" y="666" class="note">调用 super() 后执行字段初始化。本例没有显式初始值。</text>
+  <text x="110" y="707" class="label green">执行构造方法体</text>
+  <text x="110" y="736" class="note">Student() 的方法体为空，两个字段都保留默认值。</text>
+
+  <rect x="686" y="480" width="450" height="78" rx="11" class="stack"/>
+  <text x="708" y="527" class="label blue">Student() 构造方法栈帧</text>
+  <text x="1002" y="527" class="strong blue">this</text>
+  <circle cx="1087" cy="519" r="5" class="blue"/>
+  <path class="ref" d="M1087 519V621"/>
+  <text x="1065" y="598" class="note blue" text-anchor="end">构造期间指向新对象</text>
+  <rect x="686" y="624" width="450" height="133" rx="11" class="heap"/>
+  <text x="708" y="663" class="label green">堆中的 Student 对象</text>
+  <path d="M708 681H1114" stroke="#b5d9ce"/>
+  <text x="708" y="727" class="code">name = null</text>
+  <text x="952" y="727" class="code">age = 0</text>
+
+  <!-- 构造正常返回，astore_1 将保留的引用写入 main 的局部变量表。 -->
+  <rect x="36" y="812" width="1128" height="208" rx="15" fill="white" stroke="#c3d5ea" stroke-width="1.5"/>
+  <circle cx="78" cy="854" r="21" class="blue"/>
+  <text x="78" y="862" class="number">4</text>
+  <text x="114" y="862" class="heading blue">构造方法正常返回，把对象引用赋给 stu</text>
+  <rect x="62" y="889" width="392" height="107" rx="11" class="stack"/>
+  <text x="84" y="929" class="label blue">main 栈帧 · 局部变量表</text>
+  <text x="84" y="972" class="note">槽位 1</text>
+  <text x="182" y="973" class="strong blue">stu</text>
+  <text x="264" y="971" class="note">对象引用</text>
+  <circle cx="380" cy="964" r="5" class="blue"/>
+  <path class="ref" d="M380 964H683"/>
+  <text x="570" y="943" text-anchor="middle" class="note blue">指向同一个对象</text>
+  <rect x="686" y="889" width="450" height="107" rx="11" class="heap"/>
+  <text x="708" y="929" class="label green">堆中的 Student 对象</text>
+  <text x="708" y="972" class="code">name = null</text>
+  <text x="952" y="972" class="code">age = 0</text>
+</svg>
